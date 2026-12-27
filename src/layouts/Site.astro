@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { home, languages, locale, pathFor, productName, products, type Product, type Language } from '../catalog';
+import Glyph from '../components/Glyph.astro';
+import '../styles/site.css';
+
+interface Props {
+  lang: Language;
+  product?: Product;
+}
+const { lang, product } = Astro.props;
+const zh = lang === 'zh';
+const other = zh ? 'en' : 'zh';
+const title = product
+  ? `${productName(product, lang)} · ${product[lang].category} | CA-X`
+  : `CA-X · ${home[lang].heading}`;
+const description = product ? product[lang].intro : home[lang].description;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(pathFor(lang, product));
+const cover = product
+  ? (await getImage({ src: product[lang].screen, format: 'jpg', quality: 90, width: 1200 })).src
+  : `/cover-${lang}.png`;
+const coverAlt = product ? product[lang].alt : `CA-X: ${products.map((app) => productName(app, lang)).join(zh ? '、' : ', ')}`;
+---
+<!doctype html>
+<html lang={locale[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
+    {languages.map((target) => (
+      <link rel="alternate" hreflang={locale[target]} href={absolute(pathFor(target, product))} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute(pathFor('zh', product))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CA-X" />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={zh ? 'en_US' : 'zh_CN'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absolute(cover)} />
+    <meta property="og:image:alt" content={coverAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
+    <header class="masthead">
+      <a class="brand" href={pathFor(lang)} aria-current={!product ? 'page' : undefined}>
+        <img src="/mark.svg" width="36" height="32" alt="" />CA-X
+      </a>
+      <nav aria-label={zh ? '应用介绍' : 'Apps'}>
+        <ul>
+          {products.map((app) => (
+            <li><a href={pathFor(lang, app)} aria-current={app.slug === product?.slug ? 'page' : undefined}>
+              {zh && app.chineseName ? app.chineseName : app.name}
+            </a></li>
+          ))}
+        </ul>
+      </nav>
+      <a class="language" href={pathFor(other, product)} hreflang={locale[other]} lang={locale[other]}>
+        <Glyph name="globe" />{zh ? 'English' : '中文'}
+      </a>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} CA-X</span>
+      {product ? (
+        <a href={pathFor(lang)}><Glyph name="back" />{zh ? '全部应用' : 'All apps'}</a>
+      ) : (
+        <a href="#top">{zh ? '回到顶部' : 'Back to top'}<Glyph name="arrow" /></a>
+      )}
+    </footer>
+  </body>
+</html>

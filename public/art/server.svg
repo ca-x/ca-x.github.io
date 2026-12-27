@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 208" fill="none">
+  <defs>
+    <linearGradient id="lid" x1="222" y1="59" x2="385" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset=".59" stop-color="#eff2f8"/><stop offset="1" stop-color="#cdd5e4"/>
+    </linearGradient>
+    <linearGradient id="case">
+      <stop stop-color="#b0b7c6"/><stop offset=".045" stop-color="#e6eaf2"/><stop offset=".53" stop-color="#d6ddea"/>
+      <stop offset=".565" stop-color="#f8fafc"/><stop offset=".62" stop-color="#b6bfd1"/><stop offset=".9" stop-color="#a6b0c5"/><stop offset="1" stop-color="#bec6d7"/>
+    </linearGradient>
+    <linearGradient id="cords">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/>
+    </linearGradient>
+    <mask id="fade"><path d="M0 0h420v208H0z" fill="url(#cords)"/></mask>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    <pattern id="vent" patternUnits="userSpaceOnUse" width="5" height="5">
+      <circle r="1.2" cx="2.5" cy="2.5" fill="#657188"/>
+    </pattern>
+    <g id="disk">
+      <path d="M203 65v29q0 7 8 10l82 33q11 4 20-1l67-35q7-4 7-12V60Z" fill="url(#case)" stroke="#939fb4"/>
+      <path d="M210 57 277 22q8-4 19 0l84 33q14 6 0 14l-67 35q-9 5-20 1l-82-33q-15-6-1-15Z" fill="url(#lid)" stroke="#b8c1d0"/>
+      <path d="M204 66q0 4 7 7l82 33q11 4 20-1l67-35" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g id="port" transform="matrix(1 .4 0 1 0 0)">
+      <rect x="-8" y="-7" width="16" height="14" rx="2.2" fill="#f3f6ff"/>
+      <rect x="-8" y="-8" width="16" height="14" rx="2.2" fill="#566177"/>
+      <rect x="-7" y="-7" width="14" height="12" rx="2" fill="#222d40"/>
+    </g>
+    <path id="cord1" d="M0 91C63 59 96 145 162 128Q189 121 220 101"/>
+    <path id="cord2" d="M0 105C62 73 100 157 170 141Q190 137 240 109"/>
+    <path id="cord3" d="M0 119C63 88 110 176 184 154Q213 145 260 117"/>
+    <path id="cord4" d="M0 133C62 100 106 185 191 167Q221 161 280 125"/>
+    <g id="cables">
+      <use xlink:href="#cord1"/><use xlink:href="#cord2"/><use xlink:href="#cord3"/><use xlink:href="#cord4"/>
+    </g>
+    <g id="plug">
+      <path d="m-3.5-5 6 3v7l-11 6-6-3V1Z" fill="currentColor"/>
+      <path d="m-3.5-5 6 3-11 6-6-3Z" fill="white" opacity=".42"/>
+      <path d="M2.5-2v7l-11 6V4Z" fill="#122047" opacity=".25"/>
+    </g>
+  </defs>
+  <g mask="url(#fade)">
+    <g filter="url(#shadow)" opacity=".27" fill="#293d66">
+      <path d="m186 140 98-47 112 41-91 50Z"/>
+      <use xlink:href="#cables" transform="translate(1 13)" fill="none" stroke="#253966" stroke-width="6"/>
+    </g>
+    <use xlink:href="#disk" transform="translate(0 31)"/>
+    <path d="m211 108 82 33q12 4 20-1l67-35" stroke="#546075" stroke-width="4"/>
+    <rect x="0" y="0" width="55" height="16" rx="2" transform="matrix(1 -.52 0 1 321 145)" fill="url(#vent)"/>
+    <path d="m217 122 48 19" stroke="#748299" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="285" cy="149" r="3.7" fill="#8895a8"/><circle cx="285" cy="149" r="2.5" fill="#67f4d5"/>
+    <use xlink:href="#disk"/>
+    <rect width="55" height="15" rx="2" transform="matrix(1 -.52 0 1 321 113)" fill="url(#vent)"/>
+    <path transform="matrix(.82 .32 -.77 .41 292 52)" fill="#99a4b6" d="M1 2h10.5L35 30H24.5zM24.5 2H35L24.6 14.4l-5.2-6.3zM11.4 17.6l5.2 6.3-5.1 6.1H1z"/>
+    <use xlink:href="#port" x="220" y="98"/><use xlink:href="#port" x="240" y="106"/>
+    <use xlink:href="#port" x="260" y="114"/><use xlink:href="#port" x="280" y="122"/>
+    <use xlink:href="#cables" stroke="#405279" stroke-width="7" opacity=".18" transform="translate(0 1)"/>
+    <g stroke-width="6">
+      <use xlink:href="#cord1" stroke="#9485e3"/><use xlink:href="#cord2" stroke="#ff9955"/>
+      <use xlink:href="#cord3" stroke="#38b9a3"/><use xlink:href="#cord4" stroke="#5391ee"/>
+    </g>
+    <use xlink:href="#cables" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(0 -1.6)"/>
+    <use xlink:href="#plug" x="220" y="98" color="#9485e3"/><use xlink:href="#plug" x="240" y="106" color="#ff9955"/>
+    <use xlink:href="#plug" x="260" y="114" color="#38b9a3"/><use xlink:href="#plug" x="280" y="122" color="#5391ee"/>
+  </g>
+</svg>

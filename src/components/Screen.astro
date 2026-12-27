@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { Language, Product } from '../catalog';
+
+interface Props {
+  lang: Language;
+  product: Product;
+  thumbnail?: boolean;
+  priority?: boolean;
+}
+const { lang, product, thumbnail, priority } = Astro.props;
+const { screen, alt } = product[lang];
+const sizes = thumbnail
+  ? '(min-width: 78rem) 29rem, (min-width: 48rem) 38vw, 76vw'
+  : '(min-width: 78rem) 60rem, (min-width: 48rem) 78vw, 84vw';
+---
+<div class:list={['screen', { thumbnail }]} style={`background-image:url(/art/${product.slug}.webp)`}>
+  <Image
+    src={screen} alt={thumbnail ? '' : alt}
+    widths={[464, 720, 960, 1280, screen.width]} sizes={sizes}
+    format="webp" quality={92}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</div>

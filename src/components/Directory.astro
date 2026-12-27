@@ -1,0 +1,31 @@
+---
+import { home, products, pathFor, productName, website, type Language } from '../catalog';
+import Screen from './Screen.astro';
+import Glyph from './Glyph.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<div class="directory-title">
+  <h1>{home[lang].heading}</h1>
+  <p>{home[lang].intro}</p>
+  <img class="server" src="/art/server.svg" width="420" height="208" alt="" />
+</div>
+<ul class="directory" role="list">
+  {products.map((app, i) => (
+    <li class="app">
+      <Screen product={app} lang={lang} thumbnail priority={i < 2} />
+      <div class="byline">
+        <img class="app-icon" src={app.icon} alt="" width="52" height="52" loading={i < 2 ? 'eager' : 'lazy'} />
+        <a class="overview-link" href={pathFor(lang, app)}>
+          <h2>{productName(app, lang)} <Glyph name="arrow" /></h2>
+          <p>{app[lang].category}</p>
+        </a>
+        <a class="site-link" href={website(app, lang)} aria-label={zh ? `${productName(app, lang)} 官网` : `${app.name} website`}>
+          {zh ? '官网' : 'Website'}<Glyph name="external" />
+        </a>
+      </div>
+    </li>
+  ))}
+</ul>

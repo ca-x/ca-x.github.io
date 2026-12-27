@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import test from 'node:test';
+import { parse } from 'ultrahtml';
+import { querySelectorAll } from 'ultrahtml/selector';
+
+// Check the published contract independently of the catalog used at build time.
+const origin = 'https://ca-x.github.io';
+const apps = ['lune', 'yunn', 'moleapi', 'bitbit'];
+const locales = { 'zh-CN': '/', en: '/en/' };
+const urls = [];
+
+function asset(path) {
+  assert.match(path, /^\/(?!\/)/, 'Resources must use local, root-relative URLs');
+  assert.ok(statSync(`dist${path}`).size > 0, path);
+}
+
+for (const [locale, root] of Object.entries(locales)) {
+  const en = locale === 'en';
+  const other = en ? 'zh-CN' : 'en';
+  const appPaths = apps.map((app) => `${root}${app}/`);
+
+  for (const app of ['', ...apps]) {
+    const suffix = app ? `${app}/` : '';
+    const path = root + suffix;
+    urls.push(origin + path);
+
+    test(`${path} — SEO, localized navigation and local assets`, () => {
+      const html = readFileSync(`dist${path}index.html`, 'utf8');
+      const doc = parse(html);
+      const all = (selector) => querySelectorAll(doc, selector).map((el) => el.attributes);
+      const one = (selector) => {
+        const nodes = all(selector);
+        assert.equal(nodes.length, 1, selector);
+        return nodes[0];
+      };
+      const links = (selector) => all(selector).map((link) => link.href);
+      const og = (key) => one(`meta[property="og:${key}"]`).content;
+
+      assert.equal(one('html').lang, locale);
+      one('main h1');
+      one('title');
+      assert.match(og('title'), /CA-X/);
+      assert.ok(og('description'));
+      assert.equal(og('description'), one('meta[name="description"]').content);
+      assert.equal(one('link[rel="canonical"]').href, origin + path);
+      assert.equal(og('url'), origin + path);
+      assert.ok(og('image:alt'));
+      const cover = new URL(og('image'));
+      assert.equal(cover.origin, origin);
+      asset(cover.pathname);
+      for (const [language, prefix] of Object.entries({ ...locales, 'x-default': '/' })) {
+        assert.equal(one(`link[rel="alternate"][hreflang="${language}"]`).href, origin + prefix + suffix);
+      }
+
+      assert.deepEqual(links('nav a'), appPaths);
+      assert.equal(one('[aria-current="page"]').href, path);
+      assert.equal(one(`a[hreflang="${other}"]`).href, locales[other] + suffix);
+      const websites = (app ? [app] : apps).map((slug) => `${origin}/${slug}-web${root}`);
+      for (const href of links('a')) {
+        if (href.startsWith('#')) one(href);
+        else if (href.startsWith('/')) asset(href.endsWith('/') ? `${href}index.html` : href);
+        else assert.ok(websites.includes(href), `Unexpected destination: ${href}`);
+      }
+      assert.deepEqual(links('main a').filter((href) => href.startsWith('https:')), websites);
+      if (app) {
+        assert.equal(one('footer a').href, root);
+        assert.ok(one('figure img').alt);
+        assert.match(one('figcaption a').href, /\.webp$/);
+        assert.ok(all('main h2').length >= 2);
+      } else {
+        assert.deepEqual(links('main a').filter((href) => href.startsWith('/')), appPaths);
+      }
+      if (!app || app === 'bitbit') {
+        assert.ok(html.includes(`bitbit-${en ? 'en' : 'zh'}.`), 'Use the matching Bitbit capture');
+        assert.doesNotMatch(html, /下载|\bdownload\b/i);
+      }
+
+      assert.equal(all('script, iframe, object, embed').length, 0);
+      for (const { rel, href } of all('link')) {
+        if (!['alternate', 'canonical'].includes(rel)) asset(href);
+      }
+      for (const { src, alt, width, height, srcset, sizes } of all('img')) {
+        asset(src);
+        assert.equal(typeof alt, 'string');
+        assert.ok(width > 0 && height > 0, src);
+        if (srcset) {
+          assert.ok(sizes);
+          for (const candidate of srcset.split(',')) asset(candidate.trim().split(/\s/)[0]);
+        }
+      }
+      for (const [, url] of html.matchAll(/url\(([^)]+)\)/g)) asset(url);
+    });
+  }
+}
+
+test('sitemap and robots expose all ten pages', () => {
+  const xml = readFileSync('dist/sitemap.xml', 'utf8');
+  const locations = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+  assert.deepEqual(locations.sort(), urls.sort());
+  assert.ok(readFileSync('dist/robots.txt', 'utf8').includes(`Sitemap: ${origin}/sitemap.xml`));
+});

@@ -1,0 +1,22 @@
+---
+import { pages, type Language, type Product } from '../catalog';
+import Site from '../layouts/Site.astro';
+import Directory from '../components/Directory.astro';
+import Overview from '../components/Overview.astro';
+
+export function getStaticPaths() {
+  return pages.map(({ lang, product, path }) => ({
+    params: { path: path.slice(1, -1) || undefined },
+    props: { lang, product },
+  }));
+}
+
+interface Props {
+  lang: Language;
+  product?: Product;
+}
+const { lang, product } = Astro.props;
+---
+<Site lang={lang} product={product}>
+  {product ? <Overview lang={lang} product={product} /> : <Directory lang={lang} />}
+</Site>

@@ -1,0 +1,42 @@
+---
+import { productName, website, type Language, type Product } from '../catalog';
+import Glyph from './Glyph.astro';
+import Screen from './Screen.astro';
+
+interface Props { lang: Language; product: Product }
+const { lang, product } = Astro.props;
+const zh = lang === 'zh';
+const copy = product[lang];
+---
+<header class="product-title">
+  <h1>
+    <img class="app-icon" src={product.icon} alt="" width="80" height="80" />
+    {productName(product, lang)}
+  </h1>
+  <p>{copy.intro}</p>
+  <div class="destination">
+    {product.preview && <span>{zh ? '首个版本尚未发布' : 'Not yet released'}</span>}
+    <a class="primary" href={website(product, lang)}>
+      {zh ? `访问${product.chineseName ?? ` ${product.name} `}官网` : `Visit ${product.name} website`}
+      <Glyph name="external" />
+    </a>
+  </div>
+</header>
+<figure>
+  <Screen product={product} lang={lang} priority />
+  <figcaption>
+    <span>
+      {product.slug === 'lune' && (zh ? '演示片库影像来自 NASA' : 'Demo library imagery by NASA')}
+      {!zh && product.slug === 'yunn' && 'Chinese interface'}
+    </span>
+    <a href={copy.screen.src}>{zh ? '查看原图' : 'Full-size image'}<Glyph name="expand" /></a>
+  </figcaption>
+</figure>
+<div class="notes">
+  {copy.notes.map(([title, body]) => (
+    <section>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </section>
+  ))}
+</div>
