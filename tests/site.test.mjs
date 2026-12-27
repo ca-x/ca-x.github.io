@@ -72,7 +72,22 @@ for (const [locale, root] of Object.entries(locales)) {
         assert.deepEqual(links('main a').filter((href) => href.startsWith('/')), appPaths);
       }
       if (!app || app === 'bitbit') {
-        assert.ok(html.includes(`bitbit-${en ? 'en' : 'zh'}.`), 'Use the matching Bitbit capture');
+        const name = en ? 'Bitbit' : '私屿 Bitbit';
+        const capture = `bitbit-${en ? 'en' : 'zh'}.`;
+        one('main img[src="/icons/bitbit.webp"]');
+        one(`main img[src*="${capture}"]`);
+        if (en) assert.doesNotMatch(html, /私屿/);
+        else assert.match(og('description'), /私屿网盘/);
+        if (app) {
+          assert.equal(og('title'), `${name} · ${en ? 'Personal cloud storage' : '个人网盘'} | CA-X`);
+          assert.ok(cover.pathname.includes(capture), 'Share the localized Bitbit capture');
+          assert.equal(og('image:alt'), one('figure img').alt);
+          assert.match(og('image:alt'), en ? /Bitbit/ : /私屿网盘/);
+          assert.ok(one('figcaption a').href.includes(capture));
+        } else {
+          assert.ok(og('image:alt').includes(name));
+          assert.equal(cover.pathname, en ? '/cover-en.png' : '/cover-zh.png');
+        }
         assert.doesNotMatch(html, /下载|\bdownload\b/i);
       }
 

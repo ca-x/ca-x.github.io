@@ -55,6 +55,23 @@ for (const [colorScheme, width, height] of [['light', 1440, 900], ['dark', 390, 
   });
 }
 
+test('Bitbit uses localized names in the directory, navigation and overview', async ({ page }) => {
+  for (const root of ['/', '/en/']) {
+    const zh = root === '/';
+    const name = zh ? '私屿 Bitbit' : 'Bitbit';
+    const website = `https://ca-x.github.io/bitbit-web${root}`;
+    const directoryLink = zh ? '私屿 Bitbit 官网' : 'Bitbit website';
+    const overviewLink = zh ? '访问私屿官网' : 'Visit Bitbit website';
+    await page.goto(root);
+    await expect(page.getByRole('heading', { name, exact: true, level: 2 })).toBeVisible();
+    await expect(page.getByRole('link', { name: directoryLink, exact: true })).toHaveAttribute('href', website);
+    await page.getByRole('navigation').getByRole('link', { name: zh ? '私屿' : 'Bitbit', exact: true }).click();
+    await expect(page).toHaveURL(`${root}bitbit/`);
+    await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible();
+    await expect(page.getByRole('link', { name: overviewLink, exact: true })).toHaveAttribute('href', website);
+  }
+});
+
 test('thumbnail, website and language links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   await page.goto('/');

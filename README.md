@@ -9,7 +9,7 @@ CA-X 的双语应用目录。选择产品图片或名称，阅读介绍、查看
 | 月白 Lune | 家庭影视中心 | [月白介绍](https://ca-x.github.io/lune/) | [月白官网](https://ca-x.github.io/lune-web/) |
 | 韵声 Yunn | 私人音乐播放器 | [韵声介绍](https://ca-x.github.io/yunn/) | [韵声官网](https://ca-x.github.io/yunn-web/) |
 | 探径 MoleAPI | API 调试与测试工作台 | [探径介绍](https://ca-x.github.io/moleapi/) | [探径官网](https://ca-x.github.io/moleapi-web/) |
-| Bitbit | 个人云盘 | [Bitbit 介绍](https://ca-x.github.io/bitbit/) | [Bitbit 官网](https://ca-x.github.io/bitbit-web/) |
+| 私屿 Bitbit | 个人网盘 | [私屿网盘介绍](https://ca-x.github.io/bitbit/) | [私屿官网](https://ca-x.github.io/bitbit-web/) |
 
 ## 本地运行
 

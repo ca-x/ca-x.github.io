@@ -14,7 +14,7 @@ export const home = {
   zh: {
     heading: '自托管应用',
     intro: '在自己的服务器上看电影、听音乐、调试 API 和分享文件。',
-    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台和 Bitbit 个人云盘。',
+    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台和私屿网盘。',
   },
   en: {
     heading: 'Self-hosted apps',
@@ -121,13 +121,14 @@ export const products: Product[] = [
   {
     slug: 'bitbit',
     name: 'Bitbit',
+    chineseName: '私屿',
     icon: '/icons/bitbit.webp',
     preview: true,
     zh: {
-      category: '个人云盘',
-      intro: '在浏览器里整理文档和照片。按名称搜索文件，找到后就能分享给别人。',
+      category: '个人网盘',
+      intro: '用浏览器打开私屿网盘，整理文档和照片。按名称找到文件，就能分享给别人。',
       screen: bitbitZh,
-      alt: 'Bitbit 的“我的文件”列表，包含工作笔记、旅行相册、项目资料和多种文档，左侧可进入分享管理和远程挂载。',
+      alt: '私屿网盘的“我的文件”页列出工作笔记、旅行相册等文件夹，左侧可进入分享管理和远程挂载。',
       notes: [
         ['按名称查找文件', '新建文件夹，上传相册和项目资料，也可以直接新建文本。记得文件名却忘了放在哪儿？搜索栏可以同时查找文件和文件夹。'],
         ['查看分享记录', '别人分享给你的文件都在“与我共享”里。要查看自己分享过哪些文件，打开侧栏的“分享管理”。'],
