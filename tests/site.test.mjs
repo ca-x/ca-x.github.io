@@ -89,11 +89,12 @@ for (const [locale, root] of Object.entries(locales)) {
           assert.match(html, en ? /Standard includes basic search/ : /标准版含基础搜索/);
           assert.match(html, en ? /unless you join one/ : /不会出现组织选项/);
           assert.match(html, en ? /Only Ultimate plans that include this feature/ : /仅限包含此功能的旗舰版套餐/);
-          assert.match(html, en ? /Not yet released/ : /首个版本尚未发布/);
+          assert.doesNotMatch(html, /Not yet released|首个版本尚未发布|release candidate|候选版/i);
+          assert.match(html, /Linux amd64 · Docker Compose v2/);
           assert.doesNotMatch(og('description'), /一起编辑|实时协作|collaborat|edit together/i);
           assert.match(html, en ? /File version history/ : /文件历史版本/);
           assert.match(html, en ? /Real-time collaboration/ : /多人实时协作/);
-          assert.match(html, en ? /release candidate/i : /候选版/);
+          assert.match(html, en ? /Optional features for Ultimate/ : /旗舰版可选功能/);
           assert.match(html, en ? /Markdown with AnyDoc/ : /AnyDoc 将文档转为 Markdown/);
           for (const action of [ownerAction, requestAction]) {
             assert.ok(querySelectorAll(doc, '.notes p').some((p) =>

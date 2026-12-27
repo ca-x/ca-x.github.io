@@ -36,7 +36,6 @@ export type Product = {
   name: string;
   chineseName?: string;
   icon: string;
-  preview?: boolean;
 } & Record<Language, Overview>;
 
 export const products: Product[] = [
@@ -123,7 +122,6 @@ export const products: Product[] = [
     name: 'Bitbit',
     chineseName: '私屿',
     icon: '/icons/bitbit.webp',
-    preview: true,
     zh: {
       category: '个人网盘',
       intro: '在浏览器里打开私屿网盘，整理文档和照片。按名称查找文件，再分享给指定成员。',
@@ -136,7 +134,7 @@ export const products: Product[] = [
         ['个人使用无需建组织', '没有加入组织时，分享面板里不会出现组织选项。打开“与我共享”，就能看到别人授权给你的文件。'],
         ['按组织或部门授权', '仅限包含此功能的旗舰版套餐。管理员建好组织、添加成员后，你可以把同一份文件分享给整个组织，再单独允许某个部门编辑。'],
         ['用 AnyDoc 将文档转为 Markdown', '专业版和旗舰版的格式插件包含 AnyDoc。转换在浏览器本地完成，文档不会上传给第三方。是否包含格式插件，以实际授权为准。'],
-        ['候选版新功能（仅限旗舰版）', '标准版和专业版均不含文件历史版本和多人实时协作。两项功能须在旗舰版授权中逐项列明，互不依赖，也无需创建或加入组织。旧授权不会自动获得新功能，续期也不增加功能。以下预览不代表已正式发布、定价或上架。'],
+        ['旗舰版可选功能', '标准版和专业版均不含文件历史版本和多人实时协作。两项功能须在旗舰版授权中逐项列明，互不依赖，也无需创建或加入组织。旧授权不会自动获得新功能，续期也不增加功能。购买前请确认所选套餐包含你需要的功能。'],
         ['文件历史版本', '仅适用于本地普通文件。只有文件所有者可以下载或恢复旧版本。文件历史不是回收站，删除文件会一并删除历史版本。'],
         ['多人实时协作', '仅限 Web 文本编辑器。旗舰版站点获授此功能后，有文件编辑权限的普通成员就能同时修改同一份文本，无需管理员身份。直接授权给个人不需要组织。通过组织或部门授予编辑权限，站点还需单独获得“组织与部门共享”授权。'],
       ],
@@ -153,7 +151,7 @@ export const products: Product[] = [
         ['Use it on your own', 'You won’t see organization options in the share dialog unless you join one. Open “Shared with me” to see the files others have shared with you.'],
         ['Share with an organization or department', 'Only Ultimate plans that include this feature support team sharing. Once an admin adds you to an organization, you can let everyone read a file and give one department edit access.'],
         ['Convert documents to Markdown with AnyDoc', 'Pro and Ultimate plans with format plugins include AnyDoc. Documents are converted locally in your browser and are not sent to third parties.'],
-        ['Ultimate-only options in the release candidate', 'Standard and Pro include neither file version history nor real-time collaboration. Each option must be explicitly included in your Ultimate license. Neither requires the other or an organization. Existing licenses do not gain new features automatically or on renewal. This preview is not a release announcement, price quote or store listing.'],
+        ['Optional features for Ultimate', 'Standard and Pro include neither file version history nor real-time collaboration. Each option must be explicitly included in your Ultimate license. Neither requires the other or an organization. Existing licenses do not gain new features automatically or on renewal. Before buying, check that your plan includes the features you need.'],
         ['File version history', 'History is limited to regular files stored locally. Only the owner can download or restore earlier versions. This is not a recycle bin: deleting the file also deletes its history.'],
         ['Real-time collaboration', 'Collaboration is limited to the web text editor. If the site’s Ultimate license includes it, any member with edit access to the file can join. No admin role is needed. Direct grants need no organization. Access through an organization or department also requires the separate sharing option.'],
       ],

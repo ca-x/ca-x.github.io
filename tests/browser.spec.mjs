@@ -72,7 +72,7 @@ test('Bitbit uses localized names in the directory, navigation and overview', as
   }
 });
 
-test('Bitbit explains the format plugin and Ultimate previews without JavaScript', async ({ browser, baseURL }) => {
+test('Bitbit explains the format plugin and optional Ultimate features without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   for (const zh of [true, false]) {
     await page.goto(zh ? '/bitbit/' : '/en/bitbit/');
@@ -82,12 +82,13 @@ test('Bitbit explains the format plugin and Ultimate previews without JavaScript
     await expect(documents).toContainText('Markdown');
     await expect(documents).toContainText(zh ? '浏览器本地' : 'locally in your browser');
     await expect(documents).toContainText(zh ? '不会上传给第三方' : 'not sent to third parties');
-    const terms = note(zh ? /候选版.*仅限旗舰版/ : /Ultimate-only.*release candidate/i);
+    await expect(page.getByText('Linux amd64 · Docker Compose v2')).toBeVisible();
+    const terms = note(zh ? /旗舰版可选功能/ : /Optional features for Ultimate/);
     await expect(terms).toContainText(zh ? /标准版和专业版均不含.*多人实时协作/ : /Standard and Pro include neither.*nor real-time collaboration/);
     await expect(terms).toContainText(zh ? '逐项列明' : 'explicitly included');
     await expect(terms).toContainText(zh ? '互不依赖，也无需创建或加入组织' : 'Neither requires the other or an organization');
     await expect(terms).toContainText(zh ? /旧授权.*续期/ : /Existing licenses.*renewal/i);
-    await expect(terms).toContainText(zh ? '不代表已正式发布、定价或上架' : 'not a release announcement, price quote or store listing');
+    await expect(terms).toContainText(zh ? '购买前请确认所选套餐' : 'Before buying, check that your plan includes');
     const history = note(zh ? /文件历史版本/ : /File version history/);
     await expect(history).toContainText(zh ? '本地普通文件' : 'regular files stored locally');
     await expect(history).toContainText(zh ? '不是回收站' : 'not a recycle bin');

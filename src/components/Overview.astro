@@ -15,7 +15,7 @@ const copy = product[lang];
   </h1>
   <p>{copy.intro}</p>
   <div class="destination">
-    {product.preview && <span>{zh ? '首个版本尚未发布' : 'Not yet released'}</span>}
+    {product.slug === 'bitbit' && <span>Linux amd64 · Docker Compose v2</span>}
     <a class="primary" href={website(product, lang)}>
       {zh ? `访问${product.chineseName ?? ` ${product.name} `}官网` : `Visit ${product.name} website`}
       <Glyph name="external" />
