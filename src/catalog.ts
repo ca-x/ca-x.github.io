@@ -126,12 +126,14 @@ export const products: Product[] = [
     preview: true,
     zh: {
       category: '个人网盘',
-      intro: '用浏览器打开私屿网盘，整理文档和照片。按名称找到文件，就能分享给别人。',
+      intro: '在浏览器里整理文档和照片。在私屿网盘里，既能把一份文件发给朋友，也能和同事一起编辑。',
       screen: bitbitZh,
       alt: '私屿网盘的“我的文件”页列出工作笔记、旅行相册等文件夹，左侧可进入分享管理和远程挂载。',
       notes: [
-        ['按名称查找文件', '新建文件夹，上传相册和项目资料，也可以直接新建文本。记得文件名却忘了放在哪儿？搜索栏可以同时查找文件和文件夹。'],
-        ['查看分享记录', '别人分享给你的文件都在“与我共享”里。要查看自己分享过哪些文件，打开侧栏的“分享管理”。'],
+        ['按名称或路径找文件', '记得文件名的一部分？在当前目录搜索，就能找到子文件夹里的资料。标准版含基础搜索，专业版和旗舰版可选高级文件索引，加快本地查找。'],
+        ['分享一份文件', '临时分享可以限定领取次数和有效期，也可以加上提取码。要长期协作，给指定成员只读或编辑权限即可。'],
+        ['个人使用无需建组织', '没有加入组织时，分享面板里不会出现组织选项。打开“与我共享”，就能看到别人授权给你的文件。'],
+        ['按组织或部门授权', '仅限包含此功能的旗舰版套餐。管理员建好组织、添加成员后，你可以把同一份文件分享给整个组织，再单独允许某个部门编辑。'],
       ],
     },
     en: {
@@ -140,8 +142,10 @@ export const products: Product[] = [
       screen: bitbitEn,
       alt: 'Bitbit’s dark My files view lists folders and documents, with sharing and remote mounts in the sidebar.',
       notes: [
-        ['Find a file by name', 'Create folders, upload photos and project files, or start a new text file. If you forget where something lives, search across both files and folders.'],
-        ['Keep track of shares', 'Open “Shared with me” to see files others have sent you. Choose “My shares” in the sidebar to review what you’ve shared.'],
+        ['Find a file by name or path', 'Search the current folder and its subfolders with just part of a name. Standard includes basic search. Pro and Ultimate offer optional advanced indexing for faster local searches.'],
+        ['Share a file', 'Set an expiry date, limit how often a link can be used or add a code. For ongoing collaboration, give a member read-only or edit access.'],
+        ['Use it on your own', 'You won’t see organization options in the share dialog unless you join one. Open “Shared with me” to see the files others have shared with you.'],
+        ['Share with an organization or department', 'Only Ultimate plans that include this feature support team sharing. Once an admin adds you to an organization, you can let everyone read a file and give one department edit access.'],
       ],
     },
   },

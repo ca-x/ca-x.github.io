@@ -80,6 +80,9 @@ for (const [locale, root] of Object.entries(locales)) {
         else assert.match(og('description'), /私屿网盘/);
         if (app) {
           assert.equal(og('title'), `${name} · ${en ? 'Personal cloud storage' : '个人网盘'} | CA-X`);
+          assert.match(html, en ? /Standard includes basic search/ : /标准版含基础搜索/);
+          assert.match(html, en ? /unless you join one/ : /不会出现组织选项/);
+          assert.match(html, en ? /Only Ultimate plans that include this feature/ : /仅限包含此功能的旗舰版套餐/);
           assert.ok(cover.pathname.includes(capture), 'Share the localized Bitbit capture');
           assert.equal(og('image:alt'), one('figure img').alt);
           assert.match(og('image:alt'), en ? /Bitbit/ : /私屿网盘/);
