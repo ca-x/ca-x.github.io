@@ -72,6 +72,39 @@ test('Bitbit uses localized names in the directory, navigation and overview', as
   }
 });
 
+test('Bitbit explains the format plugin and Ultimate previews without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  for (const zh of [true, false]) {
+    await page.goto(zh ? '/bitbit/' : '/en/bitbit/');
+    const note = (name) => page.locator('.notes section').filter({ has: page.getByRole('heading', { name }) });
+    const documents = note(/AnyDoc/);
+    await expect(documents).toContainText(zh ? /专业版和旗舰版.*格式插件/ : /Pro and Ultimate.*format plugins/);
+    await expect(documents).toContainText('Markdown');
+    await expect(documents).toContainText(zh ? '浏览器本地' : 'locally in your browser');
+    await expect(documents).toContainText(zh ? '不会上传给第三方' : 'not sent to third parties');
+    const terms = note(zh ? /候选版.*仅限旗舰版/ : /Ultimate-only.*release candidate/i);
+    await expect(terms).toContainText(zh ? /标准版和专业版均不含.*多人实时协作/ : /Standard and Pro include neither.*nor real-time collaboration/);
+    await expect(terms).toContainText(zh ? '逐项列明' : 'explicitly included');
+    await expect(terms).toContainText(zh ? '互不依赖，也无需创建或加入组织' : 'Neither requires the other or an organization');
+    await expect(terms).toContainText(zh ? /旧授权.*续期/ : /Existing licenses.*renewal/i);
+    await expect(terms).toContainText(zh ? '不代表已正式发布、定价或上架' : 'not a release announcement, price quote or store listing');
+    const history = note(zh ? /文件历史版本/ : /File version history/);
+    await expect(history).toContainText(zh ? '本地普通文件' : 'regular files stored locally');
+    await expect(history).toContainText(zh ? '不是回收站' : 'not a recycle bin');
+    await expect(history).toContainText(zh ? '删除文件会一并删除历史版本' : 'deleting the file also deletes its history');
+    const collaboration = note(zh ? /多人实时协作/ : /Real-time collaboration/);
+    await expect(collaboration).toContainText(zh ? '仅限 Web 文本编辑器' : 'limited to the web text editor');
+    await expect(collaboration).toContainText(zh ? '旗舰版站点获授此功能后' : 'site’s Ultimate license includes it');
+    await expect(collaboration).toContainText(zh ? '有文件编辑权限的普通成员' : 'any member with edit access to the file');
+    await expect(collaboration).toContainText(zh ? '无需管理员身份' : 'No admin role is needed');
+    await expect(collaboration).toContainText(zh ? '直接授权给个人不需要组织' : 'Direct grants need no organization');
+    await expect(collaboration).toContainText(zh
+      ? /通过组织或部门授予编辑权限.*单独获得“组织与部门共享”授权/
+      : /through an organization or department.*requires the separate sharing option/);
+  }
+  await page.close();
+});
+
 test('thumbnail, website and language links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   await page.goto('/');

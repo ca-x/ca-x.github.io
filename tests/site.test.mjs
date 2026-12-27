@@ -74,6 +74,12 @@ for (const [locale, root] of Object.entries(locales)) {
       if (!app || app === 'bitbit') {
         const name = en ? 'Bitbit' : '私屿 Bitbit';
         const capture = `bitbit-${en ? 'en' : 'zh'}.`;
+        const requestAction = en
+          ? 'If you allow sharing, anyone with the link can view and download files from that request only.'
+          : '开启互看后，拿到链接的人可查看和下载本次收件的文件。';
+        const ownerAction = en
+          ? 'Only the owner can download or restore earlier versions.'
+          : '只有文件所有者可以下载或恢复旧版本。';
         one('main img[src="/icons/bitbit.webp"]');
         one(`main img[src*="${capture}"]`);
         if (en) assert.doesNotMatch(html, /私屿/);
@@ -83,6 +89,18 @@ for (const [locale, root] of Object.entries(locales)) {
           assert.match(html, en ? /Standard includes basic search/ : /标准版含基础搜索/);
           assert.match(html, en ? /unless you join one/ : /不会出现组织选项/);
           assert.match(html, en ? /Only Ultimate plans that include this feature/ : /仅限包含此功能的旗舰版套餐/);
+          assert.match(html, en ? /Not yet released/ : /首个版本尚未发布/);
+          assert.doesNotMatch(og('description'), /一起编辑|实时协作|collaborat|edit together/i);
+          assert.match(html, en ? /File version history/ : /文件历史版本/);
+          assert.match(html, en ? /Real-time collaboration/ : /多人实时协作/);
+          assert.match(html, en ? /release candidate/i : /候选版/);
+          assert.match(html, en ? /Markdown with AnyDoc/ : /AnyDoc 将文档转为 Markdown/);
+          for (const action of [ownerAction, requestAction]) {
+            assert.ok(querySelectorAll(doc, '.notes p').some((p) =>
+              p.children.some((node) => node.value?.includes(action)),
+            ));
+          }
+          assert.match(html, en ? /private by default/ : /默认只能上传/);
           assert.ok(cover.pathname.includes(capture), 'Share the localized Bitbit capture');
           assert.equal(og('image:alt'), one('figure img').alt);
           assert.match(og('image:alt'), en ? /Bitbit/ : /私屿网盘/);
@@ -91,7 +109,9 @@ for (const [locale, root] of Object.entries(locales)) {
           assert.ok(og('image:alt').includes(name));
           assert.equal(cover.pathname, en ? '/cover-en.png' : '/cover-zh.png');
         }
-        assert.doesNotMatch(html, /下载|\bdownload\b/i);
+        // Retrieving a file version or a submission is not a software download offer.
+        assert.equal(all('a[download]').length, 0);
+        assert.doesNotMatch(app ? html.replace(ownerAction, '').replace(requestAction, '') : html, /下载|\bdownload\b|[¥￥$]/i);
       }
 
       assert.equal(all('script, iframe, object, embed').length, 0);
