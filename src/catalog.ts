@@ -5,6 +5,8 @@ import moleZh from './assets/moleapi-zh.webp';
 import moleEn from './assets/moleapi-en.webp';
 import bitbitZh from './assets/bitbit-zh.webp';
 import bitbitEn from './assets/bitbit-en.webp';
+import minghubZh from './assets/minghub-zh.webp';
+import minghubEn from './assets/minghub-en.webp';
 
 export const languages = ['zh', 'en'] as const;
 export type Language = (typeof languages)[number];
@@ -13,13 +15,13 @@ export const locale = { zh: 'zh-CN', en: 'en' };
 export const home = {
   zh: {
     heading: '自托管应用',
-    intro: '在自己的服务器上看电影、听音乐、调试 API 和分享文件。',
-    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台和私屿网盘。',
+    intro: '用自己的服务器看电影、听音乐、调试 API、分享文件，出门也能连回家里的设备。',
+    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台、私屿网盘和鸣枢异地组网控制台。',
   },
   en: {
     heading: 'Self-hosted apps',
-    intro: 'Watch movies, play music, test APIs and share files on your own server.',
-    description: 'Explore self-hosted apps by CA-X: Lune for home cinema, Yunn for music, MoleAPI for testing APIs and Bitbit for files.',
+    intro: 'Watch movies, play music, test APIs and share files on your own server. Connect to your home devices while you’re away.',
+    description: 'Explore self-hosted apps by CA-X: Lune for home cinema, Yunn for music, MoleAPI for testing APIs, Bitbit for files and MingHub for private networks.',
   },
 };
 
@@ -157,6 +159,36 @@ export const products: Product[] = [
       ],
     },
   },
+  {
+    slug: 'minghub',
+    name: 'MingHub',
+    chineseName: '鸣枢',
+    icon: '/icons/minghub.webp',
+    zh: {
+      category: 'EasyTier 异地组网控制台',
+      intro: '出门在外，用笔记本访问家里的 NAS。在鸣枢里把两台设备加入同一个虚拟网络，打开鸣台就能看到连接状态和虚拟 IP。',
+      screen: minghubZh,
+      alt: '鸣枢终端看板展示 Studio-01 的 CPU、内存、磁盘和网络流量，下方列出网络中的设备。',
+      notes: [
+        ['接入第一台设备', '在 Linux 主机上部署鸣枢，创建网络并生成接入链接。用鸣台打开链接，在控制台核对机器 ID 后批准接入。没有桌面的服务器可以用 ming-cli。'],
+        ['查看连接和负载', '在鸣台查看延迟和连接路径。设备无法直连时，鸣枢可通过内置中继转发。实时负载上报默认关闭，在鸣台开启后，就能在终端看板按 CPU 占用排序，找出最忙的电脑。'],
+        ['唤醒家里的电脑', '专业版和旗舰版管理员可安装 Wake-on-LAN 插件。选一台与目标电脑在同一局域网的在线设备，代发唤醒包。目标电脑需支持并开启网络唤醒。'],
+        ['用 Ming Agent 分派任务', '在网页输入 @ 选择设备，发送文本任务。选用鸣枢 AI 时，客户端无需填写模型密钥。Ming Agent 默认关闭，仅限包含此功能的专业版或旗舰版。各设备需登录同一账号，在同一虚拟网络中保持在线，并在鸣台允许本次会话交互。'],
+      ],
+    },
+    en: {
+      category: 'EasyTier network console',
+      intro: 'Reach your home NAS from a laptop while you’re away. Add both devices to the same virtual network in MingHub, then open the Ming client to check the connection and virtual IP.',
+      screen: minghubEn,
+      alt: 'The MingHub device board shows CPU, memory, disk and network activity for Studio-01 above a list of devices on the network.',
+      notes: [
+        ['Connect your first device', 'Run MingHub on a Linux host, create a network and generate a join link. Open it in Ming, check the machine ID in the console and approve the device. Use ming-cli on a server without a desktop.'],
+        ['Check connections and load', 'Ming shows latency and the connection route. If devices can’t connect directly, MingHub can relay traffic. To find the busiest machine, enable live metrics in Ming and sort the device board by CPU usage. Reporting is off by default.'],
+        ['Wake a computer at home', 'Professional and Ultimate administrators can install the Wake-on-LAN plugin. Choose an online device on the same LAN to send the wake packet. The target computer must support Wake-on-LAN and have it enabled.'],
+        ['Delegate tasks with Ming Agent', 'Type @ in the web console to pick a device and send a text task. With MingHub AI, you don’t need a model API key on the client. Ming Agent is off by default and requires a Professional or Ultimate license that includes it. Devices must be online on the same account and virtual network. Allow the session in Ming on each device.'],
+      ],
+    },
+  },
 ];
 
 export function productName(product: Product, lang: Language) {
@@ -168,7 +200,7 @@ export function pathFor(lang: Language, product?: Product) {
 }
 
 export function website(product: Product, lang: Language) {
-  return `https://ca-x.github.io/${product.slug}-web/${lang === 'en' ? 'en/' : ''}`;
+  return `/${product.slug}-web${pathFor(lang)}`;
 }
 
 export const pages = languages.flatMap((lang) =>

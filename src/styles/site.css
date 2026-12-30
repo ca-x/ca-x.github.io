@@ -95,7 +95,7 @@ a:active { color: var(--accent); }
 }
 .skip:focus { transform: none; }
 
-/* The same four links remain visible without a menu at compact widths. */
+/* Keep the app links visible without a menu at compact widths. */
 .masthead, footer, figcaption {
   display: flex;
   align-items: center;
@@ -170,6 +170,11 @@ footer .arrow { transform: rotate(-90deg); }
   gap: 2.75rem clamp(1.25rem, 2.6vw, 2rem);
 }
 .app { position: relative; }
+@container (width >= 43rem) {
+  .directory { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app { grid-column: span 2; }
+  .app:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+}
 .byline {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -294,6 +299,7 @@ figcaption { padding-block-start: 0.5rem; }
   .notes { margin-block-start: 1.5rem; }
 }
 @container (width < 20rem) {
+  nav ul { gap: 0.375rem; font-size: 0.875rem; }
   .directory-title h1 { font-size: 2rem; }
 }
 @container (width < 18rem) {

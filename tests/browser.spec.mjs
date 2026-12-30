@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const apps = ['lune/', 'yunn/', 'moleapi/', 'bitbit/'];
+const apps = ['lune/', 'yunn/', 'moleapi/', 'bitbit/', 'minghub/'];
 const paths = ['/', '/en/'].flatMap((root) => [root, ...apps.map((app) => root + app)]);
 
 async function checkLayout(page) {
@@ -55,22 +55,24 @@ for (const [colorScheme, width, height] of [['light', 1440, 900], ['dark', 390, 
   });
 }
 
-test('Bitbit uses localized names in the directory, navigation and overview', async ({ page }) => {
-  for (const root of ['/', '/en/']) {
-    const zh = root === '/';
-    const name = zh ? '私屿 Bitbit' : 'Bitbit';
-    const website = `https://ca-x.github.io/bitbit-web${root}`;
-    const directoryLink = zh ? '私屿 Bitbit 官网' : 'Bitbit website';
-    const overviewLink = zh ? '访问私屿官网' : 'Visit Bitbit website';
-    await page.goto(root);
-    await expect(page.getByRole('heading', { name, exact: true, level: 2 })).toBeVisible();
-    await expect(page.getByRole('link', { name: directoryLink, exact: true })).toHaveAttribute('href', website);
-    await page.getByRole('navigation').getByRole('link', { name: zh ? '私屿' : 'Bitbit', exact: true }).click();
-    await expect(page).toHaveURL(`${root}bitbit/`);
-    await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible();
-    await expect(page.getByRole('link', { name: overviewLink, exact: true })).toHaveAttribute('href', website);
-  }
-});
+for (const [slug, chinese, english] of [['bitbit', '私屿', 'Bitbit'], ['minghub', '鸣枢', 'MingHub']]) {
+  test(`${english} uses localized names and same-host website links`, async ({ page }) => {
+    for (const root of ['/', '/en/']) {
+      const zh = root === '/';
+      const name = zh ? `${chinese} ${english}` : english;
+      const website = `/${slug}-web${root}`;
+      const directoryLink = zh ? `${name} 官网` : `${name} website`;
+      const overviewLink = zh ? `访问${chinese}官网` : `Visit ${name} website`;
+      await page.goto(root);
+      await expect(page.getByRole('heading', { name, exact: true, level: 2 })).toBeVisible();
+      await expect(page.getByRole('link', { name: directoryLink, exact: true })).toHaveAttribute('href', website);
+      await page.getByRole('navigation').getByRole('link', { name: zh ? chinese : english, exact: true }).click();
+      await expect(page).toHaveURL(`${root}${slug}/`);
+      await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible();
+      await expect(page.getByRole('link', { name: overviewLink, exact: true })).toHaveAttribute('href', website);
+    }
+  });
+}
 
 test('Bitbit explains the format plugin and optional Ultimate features without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

@@ -25,12 +25,13 @@
       <rect x="-8" y="-8" width="16" height="14" rx="2.2" fill="#566177"/>
       <rect x="-7" y="-7" width="14" height="12" rx="2" fill="#222d40"/>
     </g>
-    <path id="cord1" d="M0 91C63 59 96 145 162 128Q189 121 220 101"/>
-    <path id="cord2" d="M0 105C62 73 100 157 170 141Q190 137 240 109"/>
-    <path id="cord3" d="M0 119C63 88 110 176 184 154Q213 145 260 117"/>
-    <path id="cord4" d="M0 133C62 100 106 185 191 167Q221 161 280 125"/>
+    <path id="cord1" d="M0 84C63 52 96 138 156 122Q181 116 216 99.4"/>
+    <path id="cord2" d="M0 97C62 65 99 151 165 135Q194 128 233 106.2"/>
+    <path id="cord3" d="M0 110C63 78 105 166 177 148Q204 141 250 113"/>
+    <path id="cord4" d="M0 123C62 91 109 180 188 161Q218 154 267 119.8"/>
+    <path id="cord5" d="M0 136C62 104 112 193 199 174Q235 166 284 126.6"/>
     <g id="cables">
-      <use xlink:href="#cord1"/><use xlink:href="#cord2"/><use xlink:href="#cord3"/><use xlink:href="#cord4"/>
+      <use xlink:href="#cord1"/><use xlink:href="#cord2"/><use xlink:href="#cord3"/><use xlink:href="#cord4"/><use xlink:href="#cord5"/>
     </g>
     <g id="plug">
       <path d="m-3.5-5 6 3v7l-11 6-6-3V1Z" fill="currentColor"/>
@@ -51,15 +52,18 @@
     <use xlink:href="#disk"/>
     <rect width="55" height="15" rx="2" transform="matrix(1 -.52 0 1 321 113)" fill="url(#vent)"/>
     <path transform="matrix(.82 .32 -.77 .41 292 52)" fill="#99a4b6" d="M1 2h10.5L35 30H24.5zM24.5 2H35L24.6 14.4l-5.2-6.3zM11.4 17.6l5.2 6.3-5.1 6.1H1z"/>
-    <use xlink:href="#port" x="220" y="98"/><use xlink:href="#port" x="240" y="106"/>
-    <use xlink:href="#port" x="260" y="114"/><use xlink:href="#port" x="280" y="122"/>
+    <use xlink:href="#port" x="216" y="96.4"/><use xlink:href="#port" x="233" y="103.2"/>
+    <use xlink:href="#port" x="250" y="110"/><use xlink:href="#port" x="267" y="116.8"/>
+    <use xlink:href="#port" x="284" y="123.6"/>
     <use xlink:href="#cables" stroke="#405279" stroke-width="7" opacity=".18" transform="translate(0 1)"/>
     <g stroke-width="6">
       <use xlink:href="#cord1" stroke="#9485e3"/><use xlink:href="#cord2" stroke="#ff9955"/>
       <use xlink:href="#cord3" stroke="#38b9a3"/><use xlink:href="#cord4" stroke="#5391ee"/>
+      <use xlink:href="#cord5" stroke="#18858e"/>
     </g>
     <use xlink:href="#cables" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(0 -1.6)"/>
-    <use xlink:href="#plug" x="220" y="98" color="#9485e3"/><use xlink:href="#plug" x="240" y="106" color="#ff9955"/>
-    <use xlink:href="#plug" x="260" y="114" color="#38b9a3"/><use xlink:href="#plug" x="280" y="122" color="#5391ee"/>
+    <use xlink:href="#plug" x="216" y="96.4" color="#9485e3"/><use xlink:href="#plug" x="233" y="103.2" color="#ff9955"/>
+    <use xlink:href="#plug" x="250" y="110" color="#38b9a3"/><use xlink:href="#plug" x="267" y="116.8" color="#5391ee"/>
+    <use xlink:href="#plug" x="284" y="123.6" color="#18858e"/>
   </g>
 </svg>

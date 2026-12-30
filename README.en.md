@@ -10,6 +10,7 @@ CA-X’s bilingual app directory. Select an app name or screenshot for an overvi
 | Yunn | Personal music player | [About Yunn](https://ca-x.github.io/en/yunn/) | [Yunn website](https://ca-x.github.io/yunn-web/en/) |
 | MoleAPI | API workbench | [About MoleAPI](https://ca-x.github.io/en/moleapi/) | [MoleAPI website](https://ca-x.github.io/moleapi-web/en/) |
 | Bitbit | Personal cloud storage | [About Bitbit](https://ca-x.github.io/en/bitbit/) | [Bitbit website](https://ca-x.github.io/bitbit-web/en/) |
+| MingHub | EasyTier network console | [About MingHub](https://ca-x.github.io/en/minghub/) | [MingHub website](https://ca-x.github.io/minghub-web/en/) |
 
 ## Run locally
 
@@ -37,6 +38,6 @@ Playwright starts a temporary local preview and checks both color schemes, viewp
 
 ## Content and artwork
 
-`src/catalog.ts` holds localized copy, screenshots, product status and links. `src/pages/` uses the same catalog to generate ten static pages and `sitemap.xml`. Screenshots live in `src/assets/`, with icons and illustrations in `public/`. The site uses no client-side scripts, hosted font services or analytics.
+`src/catalog.ts` holds localized copy, screenshots, product status and links. `src/pages/` uses the same catalog to generate static pages and `sitemap.xml`. Product links use `/<slug>-web/` and `/<slug>-web/en/` on the current host. The local preview does not include those separate sites. Screenshots live in `src/assets/`, with icons and illustrations in `public/`. The site uses no client-side scripts, hosted font services or analytics.
 
 Lune’s demo library includes imagery from [NASA](https://images.nasa.gov/). The Latin subset of Manrope is served locally under the [SIL Open Font License 1.1](public/Manrope-LICENSE.txt).

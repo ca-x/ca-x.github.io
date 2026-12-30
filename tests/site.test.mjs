@@ -6,7 +6,7 @@ import { querySelectorAll } from 'ultrahtml/selector';
 
 // Check the published contract independently of the catalog used at build time.
 const origin = 'https://ca-x.github.io';
-const apps = ['lune', 'yunn', 'moleapi', 'bitbit'];
+const apps = ['lune', 'yunn', 'moleapi', 'bitbit', 'minghub'];
 const locales = { 'zh-CN': '/', en: '/en/' };
 const urls = [];
 
@@ -56,20 +56,34 @@ for (const [locale, root] of Object.entries(locales)) {
       assert.deepEqual(links('nav a'), appPaths);
       assert.equal(one('[aria-current="page"]').href, path);
       assert.equal(one(`a[hreflang="${other}"]`).href, locales[other] + suffix);
-      const websites = (app ? [app] : apps).map((slug) => `${origin}/${slug}-web${root}`);
+      const websites = (app ? [app] : apps).map((slug) => `/${slug}-web${root}`);
+      assert.deepEqual(links(app ? 'main a.primary' : 'main a.site-link'), websites);
       for (const href of links('a')) {
         if (href.startsWith('#')) one(href);
-        else if (href.startsWith('/')) asset(href.endsWith('/') ? `${href}index.html` : href);
-        else assert.ok(websites.includes(href), `Unexpected destination: ${href}`);
+        else if (!websites.includes(href)) asset(href.endsWith('/') ? `${href}index.html` : href);
       }
-      assert.deepEqual(links('main a').filter((href) => href.startsWith('https:')), websites);
       if (app) {
         assert.equal(one('footer a').href, root);
         assert.ok(one('figure img').alt);
         assert.match(one('figcaption a').href, /\.webp$/);
         assert.ok(all('main h2').length >= 2);
       } else {
-        assert.deepEqual(links('main a').filter((href) => href.startsWith('/')), appPaths);
+        assert.deepEqual(links('main a.overview-link'), appPaths);
+      }
+      if (!app || app === 'minghub') {
+        const capture = `minghub-${en ? 'en' : 'zh'}.`;
+        one('main img[src="/icons/minghub.webp"]');
+        one(`main img[src*="${capture}"]`);
+        if (app) {
+          assert.ok(cover.pathname.includes(capture), 'Share the localized MingHub capture');
+          assert.equal(og('image:alt'), one('figure img').alt);
+          assert.match(og('title'), /EasyTier/);
+          assert.match(html, /Ming Agent/);
+          assert.match(html, /Wake-on-LAN/);
+        } else {
+          assert.match(og('description'), en ? /MingHub/ : /鸣枢/);
+          assert.ok(og('image:alt').includes(en ? 'MingHub' : '鸣枢 MingHub'));
+        }
       }
       if (!app || app === 'bitbit') {
         const name = en ? 'Bitbit' : '私屿 Bitbit';
@@ -133,7 +147,7 @@ for (const [locale, root] of Object.entries(locales)) {
   }
 }
 
-test('sitemap and robots expose all ten pages', () => {
+test('sitemap and robots expose all localized pages', () => {
   const xml = readFileSync('dist/sitemap.xml', 'utf8');
   const locations = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
   assert.deepEqual(locations.sort(), urls.sort());
