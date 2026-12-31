@@ -1,3 +1,5 @@
+import anserZh from './assets/anser-zh.webp';
+import anserEn from './assets/anser-en.webp';
 import luneZh from './assets/lune-zh.webp';
 import luneEn from './assets/lune-en.webp';
 import yunn from './assets/yunn.webp';
@@ -15,13 +17,13 @@ export const locale = { zh: 'zh-CN', en: 'en' };
 export const home = {
   zh: {
     heading: '自托管应用',
-    intro: '用自己的服务器看电影、听音乐、调试 API、分享文件，出门也能连回家里的设备。',
-    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台、私屿网盘和鸣枢异地组网控制台。',
+    intro: '用自己的服务器看电影、听音乐、调试 API、分享文件、接收通知，也能从外地连回家里的设备。',
+    description: '探索 CA-X 的自托管应用：月白家庭影视中心、韵声音乐播放器、探径 API 工作台、私屿网盘、鸣枢异地组网控制台和雁字通知中心。',
   },
   en: {
     heading: 'Self-hosted apps',
-    intro: 'Watch movies, play music, test APIs and share files on your own server. Connect to your home devices while you’re away.',
-    description: 'Explore self-hosted apps by CA-X: Lune for home cinema, Yunn for music, MoleAPI for testing APIs, Bitbit for files and MingHub for private networks.',
+    intro: 'Watch movies, play music, test APIs, share files and receive alerts on your own server. Connect to your home devices while you’re away.',
+    description: 'Explore self-hosted apps by CA-X: Lune for home cinema, Yunn for music, MoleAPI for testing APIs, Bitbit for files, MingHub for private networks and Anser for notifications.',
   },
 };
 
@@ -189,6 +191,34 @@ export const products: Product[] = [
       ],
     },
   },
+  {
+    slug: 'anser-app',
+    name: 'Anser',
+    chineseName: '雁字',
+    icon: '/icons/anser.webp',
+    zh: {
+      category: '通知中心',
+      intro: '让备份脚本和构建任务通过同一个 API 发送通知。日常报告放进个人收件箱，失败告警发到手机和团队群。',
+      screen: anserZh,
+      alt: '雁字的投递总览显示四条成功记录，包括夜间备份、服务检查和版本构建。',
+      notes: [
+        ['按主题分发通知', '为备份和构建设置不同的主题。通过路由选择收件人、已配对的客户端或飞书、Telegram 和邮件等渠道。换了渠道，发送通知的脚本不用改。'],
+        ['追踪每次投递', '没有收到预期的通知？在投递记录里查看各个渠道的结果，再从总览检查排队、重试和死信数量。'],
+        ['把任务交给 AI', '为不同的 AI 助手创建独立收件箱。分派任务时选择助手，助手通过 API 或 MCP 获取任务。'],
+      ],
+    },
+    en: {
+      category: 'Notification hub',
+      intro: 'Send backup and build notifications through one API. Keep routine reports in your inbox and send failures to your phone and team chat.',
+      screen: anserEn,
+      alt: 'The Anser delivery overview shows four successful deliveries, including a nightly backup, service checks and a release build.',
+      notes: [
+        ['Route alerts by topic', 'Give backups and builds separate topics. Route messages to people, paired devices or channels such as Feishu, Telegram and email. Switch channels without editing your scripts.'],
+        ['Trace a delivery', 'Missing an alert? Check delivery history for the result on each channel. The overview shows queued messages, retries and dead letters.'],
+        ['Assign tasks to AI assistants', 'Give each assistant its own inbox. Choose an assistant when assigning a task. It can retrieve the task through the API or MCP.'],
+      ],
+    },
+  },
 ];
 
 export function productName(product: Product, lang: Language) {
@@ -200,6 +230,7 @@ export function pathFor(lang: Language, product?: Product) {
 }
 
 export function website(product: Product, lang: Language) {
+  if (product.slug === 'anser-app') return `/anser/?lang=${locale[lang]}`;
   return `/${product.slug}-web${pathFor(lang)}`;
 }
 

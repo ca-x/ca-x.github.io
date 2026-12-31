@@ -6,7 +6,7 @@ import { querySelectorAll } from 'ultrahtml/selector';
 
 // Check the published contract independently of the catalog used at build time.
 const origin = 'https://ca-x.github.io';
-const apps = ['lune', 'yunn', 'moleapi', 'bitbit', 'minghub'];
+const apps = ['lune', 'yunn', 'moleapi', 'bitbit', 'minghub', 'anser-app'];
 const locales = { 'zh-CN': '/', en: '/en/' };
 const urls = [];
 
@@ -56,7 +56,7 @@ for (const [locale, root] of Object.entries(locales)) {
       assert.deepEqual(links('nav a'), appPaths);
       assert.equal(one('[aria-current="page"]').href, path);
       assert.equal(one(`a[hreflang="${other}"]`).href, locales[other] + suffix);
-      const websites = (app ? [app] : apps).map((slug) => `/${slug}-web${root}`);
+      const websites = (app ? [app] : apps).map((slug) => slug === 'anser-app' ? `/anser/?lang=${en ? 'en' : 'zh-CN'}` : `/${slug}-web${root}`);
       assert.deepEqual(links(app ? 'main a.primary' : 'main a.site-link'), websites);
       for (const href of links('a')) {
         if (href.startsWith('#')) one(href);
@@ -69,6 +69,13 @@ for (const [locale, root] of Object.entries(locales)) {
         assert.ok(all('main h2').length >= 2);
       } else {
         assert.deepEqual(links('main a.overview-link'), appPaths);
+      }
+      if (!app || app === 'anser-app') {
+        const capture = `anser-${en ? 'en' : 'zh'}.`;
+        one('main img[src="/icons/anser.webp"]');
+        one(`main img[src*="${capture}"]`);
+        if (app) assert.ok(cover.pathname.includes(capture));
+        else assert.match(og('description'), en ? /Anser/ : /雁字/);
       }
       if (!app || app === 'minghub') {
         const capture = `minghub-${en ? 'en' : 'zh'}.`;

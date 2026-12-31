@@ -11,6 +11,7 @@ CA-X 的双语应用目录。选择产品图片或名称，阅读介绍、查看
 | 探径 MoleAPI | API 调试与测试工作台 | [探径介绍](https://ca-x.github.io/moleapi/) | [探径官网](https://ca-x.github.io/moleapi-web/) |
 | 私屿 Bitbit | 个人网盘 | [私屿网盘介绍](https://ca-x.github.io/bitbit/) | [私屿官网](https://ca-x.github.io/bitbit-web/) |
 | 鸣枢 MingHub | EasyTier 异地组网控制台 | [鸣枢介绍](https://ca-x.github.io/minghub/) | [鸣枢官网](https://ca-x.github.io/minghub-web/) |
+| 雁字 Anser | 通知中心 | [雁字介绍](https://ca-x.github.io/anser-app/) | [雁字官网](https://ca-x.github.io/anser/?lang=zh-CN) |
 
 ## 本地运行
 
@@ -38,6 +39,6 @@ Playwright 会在本地启动临时预览服务，检查明暗外观、不同屏
 
 ## 内容和素材
 
-`src/catalog.ts` 管理双语文字、截图、产品状态和链接。`src/pages/` 用同一份目录生成静态页面和 `sitemap.xml`。产品官网链接使用当前域名下的 `/<slug>-web/` 和 `/<slug>-web/en/`，本地预览不包含这些独立站点。应用截图在 `src/assets/`，图标和插画在 `public/`。站点不依赖客户端脚本、外部字体服务或统计服务。
+`src/catalog.ts` 管理双语文字、截图、产品状态和链接。`src/pages/` 用同一份目录生成静态页面和 `sitemap.xml`。产品官网链接使用当前域名下的 `/<slug>-web/` 和 `/<slug>-web/en/`，雁字例外，使用 `/anser/?lang=zh-CN` 和 `/anser/?lang=en`。本地预览不包含这些独立站点。应用截图在 `src/assets/`，图标和插画在 `public/`。站点不依赖客户端脚本、外部字体服务或统计服务。
 
 月白演示片库中的影像来自 [NASA](https://images.nasa.gov/)。站点在本地提供 Manrope 拉丁字形，许可见 [SIL OFL 1.1](public/Manrope-LICENSE.txt)。

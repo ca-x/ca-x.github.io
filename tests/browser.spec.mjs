@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const apps = ['lune/', 'yunn/', 'moleapi/', 'bitbit/', 'minghub/'];
+const apps = ['lune/', 'yunn/', 'moleapi/', 'bitbit/', 'minghub/', 'anser-app/'];
 const paths = ['/', '/en/'].flatMap((root) => [root, ...apps.map((app) => root + app)]);
 
 async function checkLayout(page) {
@@ -55,12 +55,12 @@ for (const [colorScheme, width, height] of [['light', 1440, 900], ['dark', 390, 
   });
 }
 
-for (const [slug, chinese, english] of [['bitbit', '私屿', 'Bitbit'], ['minghub', '鸣枢', 'MingHub']]) {
+for (const [slug, chinese, english] of [['bitbit', '私屿', 'Bitbit'], ['minghub', '鸣枢', 'MingHub'], ['anser-app', '雁字', 'Anser']]) {
   test(`${english} uses localized names and same-host website links`, async ({ page }) => {
     for (const root of ['/', '/en/']) {
       const zh = root === '/';
       const name = zh ? `${chinese} ${english}` : english;
-      const website = `/${slug}-web${root}`;
+      const website = slug === 'anser-app' ? `/anser/?lang=${zh ? 'zh-CN' : 'en'}` : `/${slug}-web${root}`;
       const directoryLink = zh ? `${name} 官网` : `${name} website`;
       const overviewLink = zh ? `访问${chinese}官网` : `Visit ${name} website`;
       await page.goto(root);
